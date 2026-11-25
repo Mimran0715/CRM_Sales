@@ -1,0 +1,189 @@
+
+==================================================
+DATASET: accounts
+==================================================
+
+--- Structure ---
+Shape: (85, 7)
+
+Data types:
+account                 str
+sector                  str
+year_established      int64
+revenue             float64
+employees             int64
+office_location         str
+subsidiary_of           str
+dtype: object
+
+--- Missing Values ---
+               Missing Count  Missing %
+subsidiary_of             70      82.35
+
+--- Duplicates ---
+Duplicate rows: 0
+
+--- Numerical Statistics ---
+       year_established       revenue     employees
+count         85.000000     85.000000     85.000000
+mean        1996.105882   1994.632941   4660.823529
+std            8.865427   2169.491436   5715.601198
+min         1979.000000      4.540000      9.000000
+25%         1989.000000    497.110000   1179.000000
+50%         1996.000000   1223.720000   2769.000000
+75%         2002.000000   2741.370000   5595.000000
+max         2017.000000  11698.030000  34288.000000
+
+--- Categorical Columns ---
+
+==================================================
+DATASET: data_dictionary
+==================================================
+
+--- Structure ---
+Shape: (21, 3)
+
+Data types:
+Table          str
+Field          str
+Description    str
+dtype: object
+
+--- Missing Values ---
+Empty DataFrame
+Columns: [Missing Count, Missing %]
+Index: []
+
+--- Duplicates ---
+Duplicate rows: 0
+
+--- Numerical Statistics ---
+                 Table    Field   Description
+count               21       21            21
+unique               4       18            19
+top     sales_pipeline  account  Company name
+freq                 8        2             2
+
+--- Categorical Columns ---
+
+==================================================
+DATASET: products
+==================================================
+
+--- Structure ---
+Shape: (7, 3)
+
+Data types:
+product          str
+series           str
+sales_price    int64
+dtype: object
+
+--- Missing Values ---
+Empty DataFrame
+Columns: [Missing Count, Missing %]
+Index: []
+
+--- Duplicates ---
+Duplicate rows: 0
+
+--- Numerical Statistics ---
+        sales_price
+count      7.000000
+mean    6023.571429
+std     9388.428070
+min       55.000000
+25%      823.000000
+50%     3393.000000
+75%     5151.500000
+max    26768.000000
+
+--- Categorical Columns ---
+
+==================================================
+DATASET: sales_pipeline
+==================================================
+
+--- Structure ---
+Shape: (8800, 8)
+
+Data types:
+opportunity_id        str
+sales_agent           str
+product               str
+account               str
+deal_stage            str
+engage_date           str
+close_date            str
+close_value       float64
+dtype: object
+
+--- Missing Values ---
+             Missing Count  Missing %
+account               1425      16.19
+engage_date            500       5.68
+close_date            2089      23.74
+close_value           2089      23.74
+
+--- Duplicates ---
+Duplicate rows: 0
+
+--- Numerical Statistics ---
+        close_value
+count   6711.000000
+mean    1490.915512
+std     2320.670773
+min        0.000000
+25%        0.000000
+50%      472.000000
+75%     3225.000000
+max    30288.000000
+
+--- Categorical Columns ---
+
+==================================================
+DATASET: sales_teams
+==================================================
+
+--- Structure ---
+Shape: (35, 3)
+
+Data types:
+sales_agent        str
+manager            str
+regional_office    str
+dtype: object
+
+--- Missing Values ---
+Empty DataFrame
+Columns: [Missing Count, Missing %]
+Index: []
+
+--- Duplicates ---
+Duplicate rows: 0
+
+--- Numerical Statistics ---
+          sales_agent        manager regional_office
+count              35             35              35
+unique             35              6               3
+top     Anna Snelling  Melvin Marxen            East
+freq                1              6              12
+
+--- Categorical Columns ---
+
+--- Date Validation ---
+engage_date invalid dates: 0
+close_date invalid dates: 0
+Close before engagement: 0
+
+--- Potential Outliers (IQR) ---
+accounts.year_established: 0 potential outliers
+accounts.revenue: 6 potential outliers
+accounts.employees: 8 potential outliers
+products.sales_price: 1 potential outliers
+sales_pipeline.close_value: 15 potential outliers
+
+--- Referential Integrity ---
+Unknown accounts: 1425
+Unknown products: 1480
+Unknown sales agents: 0
