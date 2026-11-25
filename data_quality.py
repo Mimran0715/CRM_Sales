@@ -19,7 +19,17 @@ datasets = {
     "sales_teams": teams
 }
 
-# 2. General data quality assessment
+
+# 2. Print unique values for each column
+def print_unique_values(df):
+
+    for col in df.columns:
+        print(f"\n{col}:")
+        print("Unique count:", df[col].nunique(dropna=False))
+        print(df[col].unique())
+
+
+# 3. General data quality assessment
 def assess_data(df, name):
 
     print(f"\n{'='*50}")
@@ -48,7 +58,7 @@ def assess_data(df, name):
     print("\n--- Numerical Statistics ---")
     print(df.describe())
 
-    # Categorical values
+    # Categorical columns
     print("\n--- Categorical Columns ---")
     for col in df.select_dtypes(include="object,str").columns:
         print(f"\n{col}:")
@@ -56,13 +66,17 @@ def assess_data(df, name):
         print("Whitespace issues:",
               df[col].str.strip().ne(df[col]).sum())
 
+    # Unique values across all columns
+    print("\n--- Unique Values ---")
+    print_unique_values(df)
 
-# 3. Run assessment on all datasets
+
+# 4. Run assessment on all datasets
 for name, df in datasets.items():
     assess_data(df, name)
 
 
-# 4. Check date columns
+# 5. Date validation
 print("\n--- Date Validation ---")
 
 for col in ["engage_date", "close_date"]:
@@ -71,14 +85,13 @@ for col in ["engage_date", "close_date"]:
 
     print(f"{col} invalid dates:", invalid.sum())
 
-# Check whether close date precedes engagement date
 engage = pd.to_datetime(pipeline["engage_date"], errors="coerce")
 close = pd.to_datetime(pipeline["close_date"], errors="coerce")
 
 print("Close before engagement:", (close < engage).sum())
 
 
-# 5. Check potential numerical outliers
+# 6. Potential numerical outliers (IQR)
 print("\n--- Potential Outliers (IQR) ---")
 
 for name, df in datasets.items():
@@ -98,14 +111,27 @@ for name, df in datasets.items():
         print(f"{name}.{col}: {len(outliers)} potential outliers")
 
 
-# 6. Check relationships between datasets
+# 7. Referential integrity
 print("\n--- Referential Integrity ---")
 
-print("Unknown accounts:",
-      (~pipeline["account"].isin(accounts["account"])).sum())
+references = {
+    "account": accounts["account"],
+    "product": products["product"],
+    "sales_agent": teams["sales_agent"]
+}
 
-print("Unknown products:",
-      (~pipeline["product"].isin(products["product"])).sum())
+for col, reference in references.items():
 
-print("Unknown sales agents:",
-      (~pipeline["sales_agent"].isin(teams["sales_agent"])).sum())
+    missing = pipeline[col].isna().sum()
+
+    unmatched = (
+        pipeline[col].notna() &
+        ~pipeline[col].isin(reference)
+    ).sum()
+
+    print(f"\n{col}:")
+    print("Missing values:", missing)
+    print("Unmatched values:", unmatched)
+
+
+print("\nData quality assessment complete.")
